@@ -1,0 +1,25 @@
+# NOTE: torch is installed separately (CPU build) in the Dockerfile, so it is
+# intentionally NOT pinned here. If you build with Nixpacks instead of Docker,
+# uncomment the two torch lines near the bottom.
+
+Flask>=3.0
+gunicorn>=21.2
+numpy<2                 # torch 2.x is happiest with numpy 1.x
+pandas>=2.1
+requests>=2.31
+Pillow>=10.2
+
+# In-process CLIP (LOCAL_CLIP=1) — the reliable visual-search path on Railway.
+transformers>=4.40,<5
+
+# Only needed if you keep the external HF Space / HF Inference fallbacks
+# (harmless to leave in; not required when LOCAL_CLIP=1).
+huggingface_hub>=0.23
+gradio_client>=1.3
+
+# --- Nixpacks-only (no Docker): uncomment these two lines ---
+# --extra-index-url https://download.pytorch.org/whl/cpu
+# torch==2.2.2+cpu
+
+# Optional: only for the AI-reference image button.
+# google-genai>=1.0
